@@ -1,60 +1,41 @@
-#  Machine Learning Projects by Udayasri Simma
+# Machine Learning Projects
 
-Welcome to my collection of hands-on **Machine Learning projects** built during my learning journey and internships. This repository showcases a range of real-world ML applications including regression, classification, medical diagnosis, sports predictions, and more — all using Python, pandas, scikit-learn, and Streamlit.
+Three small ML projects, each trained on a public dataset with Scikit-learn and deployed as a Streamlit web app.
 
----
+| Project | Task | Model | Result | Live app |
+| --- | --- | --- | --- | --- |
+| [Breast Cancer Prediction](./Breast_Cancer_Prediction) | Binary classification | Logistic Regression | 95.6% accuracy | [Open](https://machine-learning-projects-juunphabldu7nv6rhzatqy.streamlit.app/) |
+| [Ads vs Sales Prediction](./Ads_vs_Sales_prediction) | Regression | Multiple Linear Regression | R² 0.86 (hold-out), 0.89 (5-fold CV) | [Open](https://machine-learning-projects-8wcu9vepkzqkjjapm8gdgc.streamlit.app/) |
+| [Titanic Survival Prediction](./Titanic_Prediction) | Binary classification | Logistic Regression (with scaling) | 79.9% accuracy | [Open](https://machine-learning-projects-kkx3db2ndasus6cuaosx8e.streamlit.app/) |
 
-##  Projects Included
+Free Streamlit apps go to sleep when unused. If you see a "wake up" screen, click the button and wait about 30 seconds.
 
-### 1.  [Diabetes Prediction](./diabetes_prediction)
-- **Type:** Classification
-- **Model:** Support Vector Machine (SVM)
-- **Tools:** Pandas, Sklearn, Streamlit
-- **Description:** Predicts whether a person is diabetic based on health parameters.
+## What each project covers
 
-### 2.  [Ads vs Sales Prediction](./ads_vs_sales)
-- **Type:** Regression
-- **Model:** Linear Regression
-- **Tools:** Seaborn, Sklearn, Streamlit
-- **Description:** Predicts sales revenue based on advertising budgets.
+- **Data cleaning:** missing-value handling, encoding, feature scaling
+- **Feature engineering:** `FamilySize` and `IsAlone` (Titanic)
+- **Evaluation:** hold-out test set, cross-validation, and recall where false negatives matter (breast cancer)
+- **Deployment:** Streamlit Community Cloud
 
-### 3.  [IPL Winner Prediction](./ipl_prediction)
-- **Type:** Classification
-- **Model:** Random Forest Classifier
-- **Tools:** Pandas, Sklearn, Streamlit
-- **Description:** Predicts the winner of an IPL match based on team stats, toss decision, and venue.
-
-### 4.  [Breast Cancer Prediction](./breast_cancer_prediction)
-- **Type:** Classification
-- **Model:** Logistic Regression
-- **Tools:** Sklearn, Matplotlib, Streamlit
-- **Description:** Detects if a tumor is malignant or benign using medical features.
-
-### 5.  [Car Price Prediction](./car_price_prediction)
-- **Type:** Regression
-- **Model:** Linear Regression
-- **Tools:** Pandas, Sklearn, Streamlit
-- **Description:** Predicts used car prices based on mileage, age, fuel type, and other features.
-
----
-
-##  Tech Stack Used
-
-- **Languages:** Python
-- **Libraries:** pandas, numpy, matplotlib, seaborn, scikit-learn, streamlit
-- **Tools:** Jupyter Notebook, Streamlit, Git & GitHub
-
----
-
-##  How to Use
+## Run any project locally
 
 ```bash
-#1. Clone the repository:
 git clone https://github.com/udayasri-2076/Machine-Learning-Projects.git
+cd Machine-Learning-Projects/<project-folder>
+pip install -r requirements.txt
+streamlit run <app-file>
+```
 
-#2.Open any project folder and run the notebook:
-jupyter notebook
+| Folder | App file |
+| --- | --- |
+| `Breast_Cancer_Prediction` | `breastcancer.py` |
+| `Ads_vs_Sales_prediction` | `app.py` |
+| `Titanic_Prediction` | `train.py` |
 
-#3.To run Streamlit apps:
-streamlit run streamlit_app.py
+## Tech
 
+Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, Streamlit
+
+## Author
+
+Udayasri Simma · [GitHub](https://github.com/udayasri-2076)
