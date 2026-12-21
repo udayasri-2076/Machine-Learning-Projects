@@ -1,131 +1,57 @@
 # Breast Cancer Prediction
 
-A Machine Learning project that predicts whether a tumor is **Malignant (Cancerous)** or **Benign (Non-Cancerous)** using medical diagnostic data. Built using Logistic Regression and deployed as an interactive Streamlit web application.
+Classifies a breast tumor as **malignant** or **benign** from 30 diagnostic measurements, using Logistic Regression. Deployed as a Streamlit web app.
 
-## 🚀 Live Demo
+> Educational project only. Not medical advice.
 
-**Streamlit App:**
-https://machine-learning-projects-juunphabldu7nv6rhzatqy.streamlit.app/
+**Live app:** https://machine-learning-projects-juunphabldu7nv6rhzatqy.streamlit.app/
 
-## 📁 GitHub Repository
+## Dataset
 
-Repository:
-https://github.com/udayasri-2076/Machine-Learning-Projects
+Breast Cancer Wisconsin (Diagnostic): 569 samples and 30 numeric features such as radius, texture, perimeter and area. 357 tumors are benign and 212 are malignant. The target is encoded as `M = 1` (malignant) and `B = 0` (benign).
 
----
+## Method
 
-## 📌 Project Overview
+1. Dropped the `id` column and encoded `diagnosis` with `LabelEncoder`.
+2. Split the data 80/20 (`random_state=42`).
+3. Trained a `LogisticRegression` model.
+4. Evaluated on the 20% hold-out set (114 samples).
 
-Early detection of breast cancer significantly improves treatment outcomes. This project uses the Breast Cancer Wisconsin Dataset to classify tumors as malignant or benign based on 30 medical diagnostic features.
+## Results
 
----
+| Metric | Score |
+| --- | --- |
+| Accuracy | **95.6%** (109 of 114 correct) |
+| Recall (malignant) | 90.7% (39 of 43 caught) |
 
-## 📊 Dataset
+Recall is listed separately because missing a malignant tumor is the costlier mistake. Feature scaling is the natural next step to improve it.
 
-* **Source:** Breast Cancer Wisconsin Dataset (`sklearn.datasets`)
-* **Samples:** 569
-* **Features:** 30 numerical features including `radius_mean`, `texture_mean`, `perimeter_mean`, `area_mean`, etc.
-* **Target:**
+## App features
 
-  * `0` — Malignant (Cancerous)
-  * `1` — Benign (Non-Cancerous)
+- Choose a random test sample, or enter all 30 values manually with sliders
+- Get a Benign / Malignant prediction with a confidence percentage
+- Model accuracy shown in the sidebar
 
----
-
-## 🛠️ Technologies Used
-
-* Python
-* Pandas
-* NumPy
-* Scikit-Learn
-* Streamlit
-
----
-
-## ⚙️ ML Workflow
-
-### 1. Data Preprocessing
-
-* Loaded dataset from `sklearn.datasets`
-* Converted to Pandas DataFrame
-* Checked for missing values
-* Standardized features using `StandardScaler`
-
-### 2. Model Building
-
-* Performed an 80/20 Train-Test Split
-* Trained a Logistic Regression classifier using Scikit-Learn
-
-### 3. Model Evaluation
-
-* Achieved **96%+ Accuracy**
-* Evaluated using:
-
-  * Accuracy Score
-  * Confusion Matrix
-  * Classification Report
-* Tested on custom input data
-
----
-
-## 🌐 Streamlit App Features
-
-Users can:
-
-* Select a random test sample
-* Enter custom diagnostic values
-* Predict whether the tumor is Benign or Malignant
-* View prediction confidence percentage instantly
-
----
-
-## 📂 Project Structure
+## Files
 
 ```text
 Breast_Cancer_Prediction/
-│
-├── breastcancer.py
-├── breast cancer.csv
-├── Breast cancer prediction.ipynb
+├── breastcancer.py                 # Streamlit app (trains the model on load)
+├── breast cancer.csv               # dataset
+├── Breast cancer prediction.ipynb  # exploration and model building
 ├── requirements.txt
 └── README.md
 ```
 
----
-
-## ▶️ Run Locally
+## Run locally
 
 ```bash
-# Clone repository
-git clone https://github.com/udayasri-2076/Machine-Learning-Projects.git
-
-# Navigate to project folder
-cd Breast_Cancer_Prediction
-
-# Install dependencies
 pip install -r requirements.txt
-
-# Run Streamlit app
 streamlit run breastcancer.py
 ```
 
----
+## Limitations
 
-## 🎯 Key Learnings
-
-* Data Preprocessing and Feature Engineering
-* Logistic Regression Classification
-* Model Evaluation Techniques
-* Streamlit Application Development
-* GitHub Project Management
-* Cloud Deployment using Streamlit Community Cloud
-
----
-
-## 👩‍💻 Author
-
-**Udayasri Simma**
-
-* GitHub: https://github.com/udayasri-2076
-* LinkedIn: https://www.linkedin.com/in/udayasrisimma-b0541b331
-
+- One train-test split on a small dataset (only 43 malignant cases in the test set).
+- No feature scaling yet.
+- The model retrains whenever the app starts instead of loading a saved model.
