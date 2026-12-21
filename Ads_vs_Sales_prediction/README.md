@@ -1,174 +1,52 @@
 # Ads vs Sales Prediction
 
-This Machine Learning project predicts product sales based on advertising budgets spent across different marketing channels such as TV, Radio, and Newspaper. A Multiple Linear Regression model is trained using historical advertising data and deployed as an interactive Streamlit web application.
+Predicts product sales from advertising spend on TV, Radio and Newspaper using Multiple Linear Regression. Deployed as a Streamlit web app.
 
----
+**Live app:** https://machine-learning-projects-8wcu9vepkzqkjjapm8gdgc.streamlit.app/
 
-## Live Demo
+## Dataset
 
-**Streamlit App:**
-https://machine-learning-projects-8wcu9vepkzqkjjapm8gdgc.streamlit.app/
+The classic Advertising dataset: 200 markets with `TV`, `Radio` and `Newspaper` budgets and the resulting `Sales`.
 
----
+## Method
 
-## GitHub Repository
+1. Dropped the index column.
+2. Features: `TV`, `Radio`, `Newspaper`. Target: `Sales`.
+3. Split the data 70/30 (`random_state=50`).
+4. Trained a `LinearRegression` model and evaluated it with R².
 
-Repository:
-https://github.com/udayasri-2076/Machine-Learning-Projects
+## Results
 
----
+| Metric | Score |
+| --- | --- |
+| R² on the 30% hold-out set | **≈ 0.86** |
 
-## Project Overview
+Fitted on all 200 rows, the coefficients are Radio 0.189, TV 0.046 and Newspaper about 0. In this dataset, Newspaper spend adds almost nothing once TV and Radio are included. This shows correlation in this dataset, not proven cause and effect.
 
-Businesses invest in multiple advertising channels to increase product sales. This project analyzes the relationship between advertising spend and sales performance using Machine Learning.
+## App features
 
-The trained model predicts expected sales based on:
+- Enter TV, Radio and Newspaper budgets in the sidebar
+- Click **Predict Sales** to see the expected sales instantly
 
-* TV advertising budget
-* Radio advertising budget
-* Newspaper advertising budget
-
----
-
-## Dataset Description
-
-The dataset contains the following features:
-
-| Feature   | Description                           |
-| --------- | ------------------------------------- |
-| TV        | Advertising budget spent on TV        |
-| Radio     | Advertising budget spent on Radio     |
-| Newspaper | Advertising budget spent on Newspaper |
-| Sales     | Product sales (Target Variable)       |
-
----
-
-## Technologies Used
-
-* Python
-* Pandas
-* NumPy
-* Scikit-Learn
-* Matplotlib
-* Seaborn
-* Streamlit
-
----
-
-## Machine Learning Workflow
-
-### Data Preprocessing
-
-* Loaded dataset using Pandas
-* Removed unnecessary columns
-* Checked data quality
-
-### Exploratory Data Analysis
-
-* Correlation Analysis
-* Pair Plots
-* Feature Relationship Visualization
-* Sales Trend Analysis
-
-### Model Building
-
-* Multiple Linear Regression
-* Train-Test Split
-* Model Training using Scikit-Learn
-
-### Model Evaluation
-
-* Prediction Analysis
-* R² Score Evaluation
-* Performance Validation
-
----
-
-## Streamlit Application Features
-
-The deployed web application allows users to:
-
-* Enter TV advertising budget
-* Enter Radio advertising budget
-* Enter Newspaper advertising budget
-* Predict expected sales instantly
-
----
-
-## Project Structure
+## Files
 
 ```text
 Ads_vs_Sales_prediction/
-│
-├── app.py
-├── Advertising.csv
+├── app.py                          # Streamlit app (trains the model on load)
+├── Advertising.csv                 # dataset
+├── Ads vs Sales Prediction.ipynb   # exploration and experiments
 ├── requirements.txt
-├── README.md
-└── Ads vs Sales Prediction.ipynb
+└── README.md
 ```
 
----
-
-## Run Locally
-
-### 1. Clone Repository
-
-```bash
-git clone https://github.com/udayasri-2076/Machine-Learning-Projects.git
-```
-
-### 2. Navigate to Project Folder
-
-```bash
-cd Ads_vs_Sales_prediction
-```
-
-### 3. Install Dependencies
+## Run locally
 
 ```bash
 pip install -r requirements.txt
-```
-
-### 4. Run Streamlit App
-
-```bash
 streamlit run app.py
 ```
 
----
+## Limitations
 
-## Sample Prediction
-
-Input:
-
-* TV Budget = 100
-* Radio Budget = 50
-* Newspaper Budget = 25
-
-Output:
-
-```text
-Predicted Sales: XX.XX
-```
-
----
-
-## Key Learnings
-
-* Data Preprocessing using Pandas
-* Exploratory Data Analysis (EDA)
-* Multiple Linear Regression
-* Model Evaluation
-* Streamlit Application Development
-* GitHub Project Management
-* Cloud Deployment using Streamlit Community Cloud
-
----
-
-## Author
-
-**Udayasri Simma**
-
-GitHub: https://github.com/udayasri-2076
-
-LinkedIn: Add your LinkedIn profile link here
+- Assumes each channel adds to sales independently, with no interaction between channels.
+- 200 rows from a standard teaching dataset, not real company data.
